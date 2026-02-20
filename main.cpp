@@ -1,0 +1,90 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Appliance {
+    private:
+    string name;
+    double power;
+    double hours;
+
+    public:
+    void setAppliance() {
+        cout << "Enter appliance name: ";
+        cin.ignore();
+        getline(cin, name);
+
+        while (name.empty()) {
+            cout << " Name cannot be empty. Enter again: ";
+            getline(cin, name);
+        }
+
+        cout << "Enter power rating (watts): ";
+        cin >> power;
+        while (power <= 0) {
+            cout << "Power must be greater than zero. Enter again: ";
+            cin>> power;
+        }
+
+            cout << "Enter daily usage hours(0 - 24): ";
+            cin >> hours;
+            while (hours< 0|| hours >24) {
+                cout << "Invalid hours. Enter between 0 and 24: ";
+                cin >> hours;
+            }
+    }
+    void displayAppliance() const {
+        cout << "Appliance Name: "<< name<<endl;
+        cout << " Power Rating: "<< power<< "W"<<endl;
+        cout << " Daily Usage: "<< hours<< " hours "<< endl;
+        cout << "--------------------------------------" << endl;
+    }
+};
+        
+int main() {
+    const int MAX = 10;
+    Appliance appliances[MAX];
+    int count = 0;
+    int choice;
+
+    do {
+        cout << "\n== Electrical Load Monitoring System ==\n";
+        cout << "1. Register Appliance\n";
+        cout << "2. View All Appliances\n";
+        cout << "0. Exit\n";
+        cout << "Enter Choice: ";
+        cin >> choice;
+        switch (choice) {
+            case 1:
+            if (count < MAX) {
+                appliances[count].setAppliance();
+                count++;
+                cout << "Appliance registered successfully!\n";
+            } else {
+                cout << "Appliance list is full!\n";
+            }
+            break;
+
+            case 2:
+            if (count == 0) {
+                cout << "No appliances registered yet.\n";
+            } else {
+                for (int i = 0; i < count; i++) {
+                    appliances[i].displayAppliance();
+                }
+            }
+            break;
+
+            case 0:
+            cout << "Exiting program...\n";
+            break;
+
+            default:
+            cout << "Invalid choice! Try again.\n";
+
+        }
+
+    } while (choice != 0);
+
+    return 0;
+}
